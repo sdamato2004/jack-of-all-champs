@@ -1,0 +1,17 @@
+{
+  "name": "hasagi-local-api-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A minimal Hasagi Core sample that connects to the local League Client API.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/index.js",
+    "build:exe": "node scripts/build-exe.js"
+  },
+  "dependencies": {
+    "@hasagi/core": "^0.10.1"
+  }
+}

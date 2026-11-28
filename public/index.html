@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jack of All Champs</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Challenge tracker</p>
+        <h1>Jack of All Champs</h1>
+      </div>
+      <button id="refresh" type="button">
+        <span aria-hidden="true">↻</span>
+        Refresh
+      </button>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <article>
+        <span>Completed</span>
+        <strong id="completed">—</strong>
+      </article>
+      <article>
+        <span>Still needed</span>
+        <strong id="remaining">—</strong>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <nav id="role-filter" class="role-filter" aria-label="Champion role">
+        <button class="role-button active" type="button" data-role="All">
+          All
+          <span id="count-All">0</span>
+        </button>
+        <button class="role-button" type="button" data-role="Top">
+          Top
+          <span id="count-Top">0</span>
+        </button>
+        <button class="role-button" type="button" data-role="Jungle">
+          Jungle
+          <span id="count-Jungle">0</span>
+        </button>
+        <button class="role-button" type="button" data-role="Middle">
+          Middle
+          <span id="count-Middle">0</span>
+        </button>
+        <button class="role-button" type="button" data-role="Bottom">
+          Bottom
+          <span id="count-Bottom">0</span>
+        </button>
+        <button class="role-button" type="button" data-role="Support">
+          Support
+          <span id="count-Support">0</span>
+        </button>
+      </nav>
+      <label class="search-box" for="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search champions" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="toolbar">
+      <button class="random-champion" id="random-champion" type="button">
+        Random
+      </button>
+      <button class="random-champion" id="clear" type="button">
+        Clear
+      </button>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+    <label for="lockfile" id="lockfile-label" hidden>
+      Select League Client lockfile:
+      <input id="lockfile" type="file">
+    </label>
+
+    <section id="loading" class="loading">Reading challenge progress…</section>
+    <section id="champions" class="champion-grid" aria-label="Champions still needing a win"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
