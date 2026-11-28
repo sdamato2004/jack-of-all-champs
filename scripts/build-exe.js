@@ -73,7 +73,11 @@ async function main() {
       "JackOfAllChamps.exe",
     );
 
-    await writeFile(entryPath, 'require("./src/server.js");\n');
+    await writeFile(
+      entryPath,
+      'process.env.JACK_OF_ALL_CHAMPS_OPEN_BROWSER = "1";\n' +
+        'require("./src/server.js");\n',
+    );
     await writeFile(
       configPath,
       JSON.stringify(

@@ -55,9 +55,10 @@ The standalone executable is created at
 `dist\JackOfAllChamps.exe`. It embeds the app, its dependencies, and the
 `public` web files, so they do not need to be distributed separately.
 
-To use it, run `JackOfAllChamps.exe` and open the local address it prints,
-normally <http://127.0.0.1:3000>. If the port is occupied, set the `PORT`
-environment variable before launching the executable.
+To use it, run `JackOfAllChamps.exe`. It starts the local server and opens the
+default browser to <http://127.0.0.1:3000>. If the port is occupied, set the
+`PORT` environment variable before launching the executable; it will open the
+address using that port.
 
 ## Using the tracker
 

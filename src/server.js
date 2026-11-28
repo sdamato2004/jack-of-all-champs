@@ -1,4 +1,5 @@
 const http = require("node:http");
+const { execFile } = require("node:child_process");
 const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 const { getJackOfAllChampsData } = require("./index");
@@ -103,6 +104,19 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Jack of All Champs web app: http://${HOST}:${PORT}`);
+  const url = `http://${HOST}:${PORT}`;
+  console.log(`Jack of All Champs web app: ${url}`);
   console.log(`Using lockfile: ${LOCKFILE_PATH}`);
+
+  if (process.env.JACK_OF_ALL_CHAMPS_OPEN_BROWSER === "1") {
+    execFile(
+      "rundll32.exe",
+      ["url.dll,FileProtocolHandler", url],
+      error => {
+        if (error) {
+          console.error(`Could not open the default browser: ${error.message}`);
+        }
+      },
+    );
+  }
 });
